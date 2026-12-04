@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Submit Complaint - Smart Campus</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="login-card">
+
+        <div class="icon">📝</div>
+
+        <h1>Submit Complaint</h1>
+
+        <p class="subtitle">
+            Tell us about your issue
+        </p>
+
+        <form action="complaint" method="post">
+
+            <label for="studentName">Student Name</label>
+
+            <input
+                type="text"
+                id="studentName"
+                name="studentName"
+                placeholder="Enter your name"
+                required
+            >
+
+            <label for="category">Complaint Category</label>
+
+            <select
+                id="category"
+                name="category"
+                required
+            >
+                <option value="">Select Category</option>
+                <option value="Classroom">Classroom</option>
+                <option value="Laboratory">Laboratory</option>
+                <option value="Library">Library</option>
+                <option value="Hostel">Hostel</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <label for="description">Complaint Description</label>
+
+            <textarea
+                id="description"
+                name="description"
+                rows="6"
+                placeholder="Describe your complaint..."
+                required
+            ></textarea>
+
+            <button type="submit">
+                Submit Complaint
+            </button>
+
+        </form>
+
+        <p>
+            <a href="dashboard.html">← Back to Dashboard</a>
+        </p>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

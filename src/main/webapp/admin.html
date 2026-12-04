@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="login-card" style="max-width:700px">
+            <div class="icon">🛡️</div>
+            <h1>Admin Dashboard</h1>
+            <p class="subtitle">Manage Student Complaints</p>
+
+          <div class="stats-grid">
+    <div class="stat-card">
+        <h3>Total Complaints</h3>
+        <p id="totalCount">0</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>Pending</h3>
+        <p id="pendingCount">0</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>In Progress</h3>
+        <p id="progressCount">0</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>Resolved</h3>
+        <p id="resolvedCount">0</p>
+    </div>
+</div>
+            <div id="adminList"></div>
+
+            <button onclick="location.href='dashboard.html'">
+                Back to Dashboard
+            </button>
+        </div>
+    </div>
+
+    <script>
+        function showComplaints() {
+            const complaints = JSON.parse(
+                localStorage.getItem("complaints") || "[]"
+            );
+
+            const list = document.getElementById("adminList");
+            list.replaceChildren();
+
+            // Calculate dashboard statistics
+document.getElementById("totalCount").textContent =
+    complaints.length;
+
+document.getElementById("pendingCount").textContent =
+    complaints.filter(c => c.status === "Pending").length;
+
+document.getElementById("progressCount").textContent =
+    complaints.filter(c => c.status === "In Progress").length;
+
+document.getElementById("resolvedCount").textContent =
+    complaints.filter(c => c.status === "Resolved").length;
+
+            if (complaints.length === 0) {
+                list.textContent = "No complaints submitted yet.";
+                return;
+            }
+
+            complaints.forEach(function(c, index) {
+                const card = document.createElement("div");
+                card.style.cssText =
+                    "text-align:left;padding:15px;margin-top:15px;" +
+                    "border:1px solid #cbd5e1;border-radius:10px;";
+
+                const title = document.createElement("h3");
+                title.textContent = "Complaint " + (index + 1);
+
+                const details = document.createElement("p");
+                details.textContent =
+                    "Student: " + c.student +
+                    " | Category: " + c.category +
+                    " | Description: " + c.description +
+                    " | Date: " + c.date;
+
+                const status = document.createElement("p");
+                status.textContent = "Current Status: " + c.status;
+
+                const select = document.createElement("select");
+                ["Pending", "In Progress", "Resolved"].forEach(function(s) {
+                    const option = document.createElement("option");
+                    option.value = s;
+                    option.textContent = s;
+                    option.selected = s === c.status;
+                    select.appendChild(option);
+                });
+
+                const button = document.createElement("button");
+                button.textContent = "Update Status";
+
+                button.addEventListener("click", function() {
+                    complaints[index].status = select.value;
+                    localStorage.setItem(
+                        "complaints", JSON.stringify(complaints)
+                    );
+                    showComplaints();
+                    alert("Complaint status updated!");
+                });
+
+                card.append(title, details, status, select, button);
+                list.appendChild(card);
+            });
+        }
+
+        showComplaints();
+    </script>
+</body>
+</html>

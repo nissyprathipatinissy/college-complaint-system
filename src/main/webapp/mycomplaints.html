@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Complaints</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <div class="login-card">
+
+        <div class="icon">📋</div>
+
+        <h1>My Complaints</h1>
+
+        <p class="subtitle">Track your college complaints</p>
+
+        <form action="mycomplaints" method="get">
+
+            <label for="studentName">Student Name</label>
+
+            <input type="text"
+                   id="studentName"
+                   name="studentName"
+                   value="chanti"
+                   placeholder="Enter your name"
+                   required>
+
+            <button type="submit">
+                View My Complaints
+            </button>
+
+        </form>
+
+        <br>
+
+        <button onclick="location.href='complaint.html'">
+            Submit New Complaint
+        </button>
+
+        <button onclick="location.href='dashboard.html'">
+            Back to Dashboard
+        </button>
+
+    </div>
+</div>
+
+</body>
+</html>
